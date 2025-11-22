@@ -1,5 +1,6 @@
 const express = require('express')
 const app = express()
+app.use(express.static("dist"));
 
 let notes = [
   {
@@ -21,9 +22,6 @@ let notes = [
 
 app.use(express.json())
 
-app.get('/', (request, response) => {
-  response.send('<h1>Hello World!</h1>')
-})
 
 app.get('/api/notes', (request, response) => {
   response.json(notes)
@@ -73,7 +71,7 @@ app.delete('/api/notes/:id', (request, response) => {
   response.status(204).end()
 })
 
-const PORT = 3001
+const PORT = process.env.PORT || 5029;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
 })
